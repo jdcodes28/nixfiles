@@ -48,11 +48,9 @@
     kdePackages.breeze
     kdePackages.breeze-gtk
     kdePackages.dolphin
-    kdePackages.kweather
     kdePackages.okular
     keepassxc
     krita
-    libreoffice-qt-fresh
     loupe
     meld
     (mpv.override {
@@ -73,7 +71,9 @@
     rofimoji
     rofi
     satty
+    simple-scan
     telegram-desktop
+    vesktop
     vivaldi
     wl-clipboard
     wl-clip-persist

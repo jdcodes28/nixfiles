@@ -44,7 +44,8 @@
 			hydra  = {};
 		};
 
-		user = "USER";
+		user = let name = ""; in
+			assert name != "USER" && name != ""; name;
 
 		mkSystem = name: cfg: nixpkgs.lib.nixosSystem {
 			specialArgs = {

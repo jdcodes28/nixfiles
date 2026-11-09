@@ -12,6 +12,7 @@
     claude-code
     codex
     hermes-agent
+    omo-ai
     omp
     opencode2
   ]);

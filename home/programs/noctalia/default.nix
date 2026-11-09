@@ -14,16 +14,19 @@
 
       backdrop = {
         enabled = true;
-        tint_intensity = 0.11;
+        tint_intensity = 0.33;
       };
 
       bar = {
         default = {
           background_opacity = 0.75;
           center = [ "workspaces" ];
+          concave_edge_corners = false;
           contact_shadow = true;
 
           end = [
+            "privacy"
+            "lock_keys"
             "tray"
             "notifications"
             "clipboard"
@@ -43,6 +46,7 @@
 
           start = [
             "launcher"
+            "badge"
             "wallpaper"
             "media"
           ];
@@ -90,7 +94,8 @@
 
       lockscreen = {
         blur_intensity = 0.33;
-        tint_intensity = 0.11;
+        tint_color     = "#222222";
+        tint_intensity = 0.33;
       };
 
       lockscreen_widgets = {
@@ -117,6 +122,16 @@
       osd = {
         background_opacity = 0.75;
       };
+
+      plugin_settings = {
+        "nilsonlinux/rss-notifier" = {
+          feeds = [
+            "https://inteltechniques.com/blog/rss.xml"
+          ];
+        };
+      };
+
+      plugins.enabled = [ "nilsonlinux/rss-notifier" ];
 
       shell = {
         avatar_path = "/home/${user}/profile.png";
@@ -190,8 +205,14 @@
       weather.unit = "imperial";
 
       widget = {
+        badge.type = "nilsonlinux/rss-notifier:badge";
         bluetooth.hide_when_no_connected_device = true;
         clock.format = "{:%D %H:%M}";
+
+        lock_keys = {
+          hide_when_off = true;
+          show_scroll_lock = true;
+        };
 
         media = {
           capsule = true;
@@ -204,6 +225,7 @@
 
         network.show_label = false;
         notifications.hide_when_no_unread = true;
+        privacy.hide_inactive = true;
       };
     };
   };

@@ -1,5 +1,6 @@
 {
   lib,
+  machineName,
   pkgs,
   ...
 }: {
@@ -74,7 +75,6 @@
 
       HttpsOnlyMode               = "force_enabled";
       NewTabPage                  = false;
-      NoDefaultBookmarks          = true;
       OfferToSaveLogins           = false;
       OverrideFirstRunPage        = "";
       PasswordManagerEnabled      = false;
@@ -199,67 +199,28 @@
       };
     };
 
-    profiles.default.settings = {
-      "app.normandy.enabled" = false;
-      "app.shield.optoutstudies.enabled" = false;
-      "browser.aboutConfig.showWarning" = false;
-      "browser.cache.disk.enable" = false;
-      "browser.contentblocking.category" = "strict";
-      "browser.newtabpage.enabled" = false;
-      "browser.places.speculativeConnect.enabled" = false;
-      "browser.send_pings" = false;
-      "browser.sessionstore.privacy_level" = 2;
-      "browser.startup.page" = 0;
-      "browser.uiCustomization.state" = builtins.readFile ./toolbar.json;
-      "browser.uitour.enabled" = false;
-      "datareporting.healthreport.uploadEnabled" = false;
-      "datareporting.policy.dataSubmissionEnabled" = false;
-      "device.sensors.enabled" = false;
-      "devtools.debugger.remote-enabled" = false;
-      "dom.battery.enabled" = false;
-      "dom.event.clipboardevents.enabled" = false;
-      "dom.gamepad.enabled" = false;
-      "dom.security.https_only_mode" = true;
-      "extensions.activeThemeID" = "firefox-alpenglow@mozilla.org";
-      "extensions.enabledScopes" = 5;
-      "extensions.formautofill.addresses.enabled" = false;
-      "extensions.formautofill.creditCards.enabled" = false;
-      "extensions.postDownloadThirdPartyPrompt" = false;
-      "extensions.update.enabled" = false;
-      "general.smoothScroll" = false;
-      "geo.enabled" = false;
-      "geo.provider.use_geoclue" = false;
-      "javascript.enabled" = true;
-      "media.peerconnection.ice.default_address_only" = true;
-      "media.peerconnection.ice.no_host" = true;
-      "network.dns.disablePrefetch" = true;
-      "network.http.referer.XOriginTrimmingPolicy" = 2;
-      "network.http.sendRefererHeader" = 2;
-      "network.http.speculative-parallel-limit" = 0;
-      "network.predictor.enabled" = false;
-      "network.proxy.socks_remote_dns" = true;
-      "network.trr.custom_uri" = "https://dns.nextdns.io/";
-      "network.trr.mode" = 3;
-      "permissions.default.shortcuts" = 2;
-      "privacy.query_stripping.strip_list" = "__hsfp __hssc __hstc __s _hsenc _openstat dclid fbclid gbraid gclid hsCtaTracking igshid mc_eid ml_subscriber ml_subscriber_hash msclkid oft_c oft_ck oft_d oft_id oft_ids oft_k oft_lk oft_sk oly_anon_id oly_enc_id rb_clickid s_cid twclid vero_conv vero_id wbraid wickedid yclid";
-      "privacy.resistFingerprinting" = true;
-      "privacy.resistFingerprinting.letterboxing" = true;
-      "privacy.spoof_english" = 1;
-      "privacy.trackingprotection.cryptomining.enabled" = true;
-      "privacy.trackingprotection.fingerprinting.enabled" = true;
-      "privacy.userContext.enabled" = true;
-      "privacy.userContext.newTabContainerOnLeftClick.enabled" = true;
-      "privacy.userContext.ui.enabled" = true;
-      "security.OCSP.require" = true;
-      "security.cert_pinning.enforcement_level" = 2;
-      "security.ssl.require_safe_negotiation" = true;
-      "security.tls.enable_0rtt_data" = false;
-      "security.tls.version.min" = 3;
-      "signon.autofillForms" = false;
-      "signon.rememberSignons" = false;
-      "toolkit.telemetry.enabled" = false;
-      "toolkit.telemetry.server" = "data:,";
-      "webgl.disabled" = false;
+    profiles.default.bookmarks = {
+      force = true;
+
+      settings =
+        let
+          sharedBookmarks = import ../../../lib/bookmarks.nix {
+            mkFolder = name: bookmarks: { inherit name bookmarks; };
+            mkBookmark = name: url: { inherit name url; };
+          };
+        in
+        [
+          {
+            name = "Tools";
+            toolbar = true;
+            bookmarks = [
+              {
+                name = "Tools";
+                bookmarks = sharedBookmarks;
+              }
+            ];
+          }
+        ];
     };
 
     profiles.default.search = {
@@ -303,6 +264,86 @@
           definedAliases = [ "!nw" ];
         };
       };
+    };
+
+    profiles.default.settings = {
+      "app.normandy.enabled" = false;
+      "app.shield.optoutstudies.enabled" = false;
+      "browser.aboutConfig.showWarning" = false;
+      "browser.cache.disk.enable" = false;
+      "browser.contentblocking.category" = "strict";
+      "browser.newtabpage.enabled" = false;
+      "browser.places.speculativeConnect.enabled" = false;
+      "browser.send_pings" = false;
+      "browser.sessionstore.privacy_level" = 2;
+      "browser.startup.page" = 0;
+      "browser.uiCustomization.state" = builtins.readFile ./toolbar.json;
+      "browser.uitour.enabled" = false;
+      "datareporting.healthreport.uploadEnabled" = false;
+      "datareporting.policy.dataSubmissionEnabled" = false;
+      "device.sensors.enabled" = false;
+      "devtools.debugger.remote-enabled" = false;
+      "dom.battery.enabled" = false;
+      "dom.event.clipboardevents.enabled" = false;
+      "dom.gamepad.enabled" = false;
+      "dom.security.https_only_mode" = true;
+      "extensions.activeThemeID" = "firefox-alpenglow@mozilla.org";
+      "extensions.enabledScopes" = 5;
+      "extensions.formautofill.addresses.enabled" = false;
+      "extensions.formautofill.creditCards.enabled" = false;
+      "extensions.postDownloadThirdPartyPrompt" = false;
+      "extensions.update.enabled" = false;
+      "font.default.x-western" = "sans-serif";
+      "font.name.monospace.ja" = "Noto Sans Mono CJK JP";
+      "font.name.monospace.ko" = "Noto Sans Mono CJK KR";
+      "font.name.monospace.x-western" = "Iosevka Nerd Font";
+      "font.name.monospace.zh-CN" = "Noto Sans Mono CJK SC";
+      "font.name.monospace.zh-HK" = "Noto Sans Mono CJK TC";
+      "font.name.monospace.zh-TW" = "Noto Sans Mono CJK TC";
+      "font.name.sans-serif.ja" = "Noto Sans CJK JP";
+      "font.name.sans-serif.ko" = "Noto Sans CJK KR";
+      "font.name.sans-serif.x-western" = "Inter";
+      "font.name.sans-serif.zh-CN" = "Noto Sans CJK SC";
+      "font.name.sans-serif.zh-HK" = "Noto Sans CJK HK";
+      "font.name.sans-serif.zh-TW" = "Noto Sans CJK TC";
+      "font.name.serif.ja" = "Noto Serif CJK JP";
+      "font.name.serif.ko" = "Noto Serif CJK KR";
+      "font.name.serif.x-western" = "Noto Serif";
+      "font.name.serif.zh-CN" = "Noto Serif CJK SC";
+      "font.name.serif.zh-HK" = "Noto Serif CJK TC";
+      "font.name.serif.zh-TW" = "Noto Serif CJK TC";
+      "general.smoothScroll" = false;
+      "geo.enabled" = false;
+      "geo.provider.use_geoclue" = false;
+      "javascript.enabled" = true;
+      "media.peerconnection.ice.default_address_only" = true;
+      "media.peerconnection.ice.no_host" = true;
+      "network.dns.disablePrefetch" = true;
+      "network.http.referer.XOriginTrimmingPolicy" = 2;
+      "network.http.sendRefererHeader" = 2;
+      "network.http.speculative-parallel-limit" = 0;
+      "network.predictor.enabled" = false;
+      "network.proxy.socks_remote_dns" = true;
+      "network.trr.custom_uri" = "REPLACE/firefox-${machineName}";
+      "network.trr.mode" = 3;
+      "permissions.default.shortcuts" = 2;
+      "privacy.query_stripping.strip_list" = "__hsfp __hssc __hstc __s _hsenc _openstat dclid fbclid gbraid gclid hsCtaTracking igshid mc_eid ml_subscriber ml_subscriber_hash msclkid oft_c oft_ck oft_d oft_id oft_ids oft_k oft_lk oft_sk oly_anon_id oly_enc_id rb_clickid s_cid twclid vero_conv vero_id wbraid wickedid yclid";
+      "privacy.spoof_english" = 1;
+      "privacy.trackingprotection.cryptomining.enabled" = true;
+      "privacy.trackingprotection.fingerprinting.enabled" = true;
+      "privacy.userContext.enabled" = true;
+      "privacy.userContext.newTabContainerOnLeftClick.enabled" = true;
+      "privacy.userContext.ui.enabled" = true;
+      "security.OCSP.require" = true;
+      "security.cert_pinning.enforcement_level" = 2;
+      "security.ssl.require_safe_negotiation" = true;
+      "security.tls.enable_0rtt_data" = false;
+      "security.tls.version.min" = 3;
+      "signon.autofillForms" = false;
+      "signon.rememberSignons" = false;
+      "toolkit.telemetry.enabled" = false;
+      "toolkit.telemetry.server" = "data:,";
+      "webgl.disabled" = false;
     };
   };
 }

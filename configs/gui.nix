@@ -1,5 +1,11 @@
-{ pkgs, ... }: {
+{
+  inputs,
+  pkgs,
+  user,
+  ...
+}: {
   environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+  environment.sessionVariables.SSH_AUTH_SOCK  = "$HOME/.bitwarden-ssh-agent.sock";
 
   environment.systemPackages = with pkgs; [
     sbctl
@@ -10,6 +16,8 @@
       fantasque-sans-mono
       inter
       nerd-fonts.iosevka
+      noto-fonts
+      stix-two
   	];
 
     enableDefaultPackages = true;
@@ -70,7 +78,11 @@
       };
     };
 
-    gnome.gnome-keyring.enable = true;
+    gnome = {
+      gnome-keyring.enable = true;
+      gcr-ssh-agent.enable = false;
+    };
+
     tumbler.enable = true;
 
     xserver.xkb = {

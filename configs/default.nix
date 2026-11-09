@@ -31,7 +31,15 @@
 		git
 	];
 
-	hardware.graphics.enable           = true;
+	hardware = {
+		graphics.enable = true;
+
+		sane = {
+			enable = true;
+			extraBackends = [ pkgs.epkowa ];
+		};
+	};
+
 	i18n.defaultLocale                 = "en_US.UTF-8";
 	networking.networkmanager.enable   = true;
 	nixpkgs.config.allowUnfree         = true;
@@ -39,7 +47,7 @@
 
 	users.users.${user} = {
 		description  = user;
-		extraGroups  = [ "networkmanager" "wheel" ];
+		extraGroups  = [ "networkmanager" "scanner" "wheel" ];
 		isNormalUser = true;
 		packages     = with pkgs; [];
 		shell        = pkgs.nushell;
