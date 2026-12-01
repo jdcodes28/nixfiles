@@ -64,8 +64,8 @@ in
         pin = true;
       };
 
-      phantom = {
-        id  = "bfnaelmomeimhlpmgjnjophhpkkoljpa";
+      privacynotes = {
+        id  = "bloonbldcmkoebhiihhmocolilhaemmd";
         pin = true;
       };
     };
@@ -97,7 +97,7 @@ in
 
     extraPolicies = {
       DnsOverHttpsMode = "secure";
-      DnsOverHttpsTemplates = "";
+      DnsOverHttpsTemplates = "https://dns.nextdns.io/";
       HighEfficiencyModeEnabled = false;
       ManagedBookmarks = [ { toplevel_name = "Tools"; } ] ++ sharedBookmarks;
       NetworkPredictionOptions = 0;

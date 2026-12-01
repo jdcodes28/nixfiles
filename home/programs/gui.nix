@@ -16,23 +16,24 @@
     anki
     bitwarden-desktop
     bleachbit
-    brightnessctl
-    chromium
-    clipse
+    (pkgs.symlinkJoin {
+      name = "chromium-unmanaged";
+      paths = [ pkgs.chromium ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        rm $out/bin/chromium
+        makeWrapper ${pkgs.bubblewrap}/bin/bwrap $out/bin/chromium \
+          --add-flags "--dev-bind / / --tmpfs /etc/chromium/policies ${pkgs.chromium}/bin/chromium"
+      '';
+    })
     collision
     czkawka
-    ente-auth
     file-roller
     gnome-calculator
     gnome-characters
     gnome-clocks
-    google-chrome
-    haruna
-    helix
-    hyprcursor
-    hyprpicker
-    hyprshot
-    ((inputs.brave-previews.packages.${pkgs.system}.brave-origin-nightly.override {
+    gruvbox-plus-icons
+    ((inputs.brave-previews.packages.${pkgs.stdenv.hostPlatform.system}.brave-origin-nightly.override {
       commandLineArgs = [
         " --enable-features=VaapiOnNvidiaGPUs"
       ];
@@ -47,7 +48,6 @@
     }))
     kdePackages.breeze
     kdePackages.breeze-gtk
-    kdePackages.dolphin
     kdePackages.okular
     keepassxc
     krita
@@ -61,37 +61,46 @@
         videoclip
       ];
     })
-    nautilus
-    networkmanagerapplet
     onlyoffice-desktopeditors
-    picocrypt-ng
-    playerctl
-    pwvucontrol
     qbittorrent
     rofimoji
     rofi
-    satty
     simple-scan
     telegram-desktop
     vesktop
-    vivaldi
-    wl-clipboard
-    wl-clip-persist
     xwayland-satellite
     zathura
     zed-editor
   ];
 
   programs = {
-    atuin.enable = true;
-    ghostty.enable = true;
+    luciole = {
+      enable = true;
+
+      settings = {
+        browser = {
+          always_show_status_bar     = true;
+          chooser_show_hidden        = true;
+          chooser_show_preview       = true;
+          directories_first          = true;
+          expandable_folders         = true;
+          hidden_last                = false;
+          show_hidden                = true;
+          single_click_location_edit = true;
+          sort_by                    = "name";
+          sort_descending            = false;
+        };
+      };
+    };
   };
 
   imports = [
-    inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
     ./firefox
+    ./helix.nix
     ./hyprland
     ./noctalia
     ./obs
+    ./umbriel
   ];
 }

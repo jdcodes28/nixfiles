@@ -9,29 +9,29 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		helium.url = "github:greyxp1/helium-flake";
+		fast-nix-gc.url = "github:Mic92/fast-nix-gc";
+		helium.url      = "github:greyxp1/helium-flake";
+		helix.url       = "github:helix-editor/helix";
 
 		home-manager = {
 			url = "github:nix-community/home-manager";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		llm-agents.url = "github:numtide/llm-agents.nix";
+		llm-agents.url         = "github:numtide/llm-agents.nix";
+		luciole.url            = "github:noctalia-dev/luciole/cachix";
 		nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-		noctalia.url = "github:noctalia-dev/noctalia/cachix";
+		noctalia.url           = "github:noctalia-dev/noctalia/cachix";
+		umbriel.url            = "github:noctalia-dev/umbriel/cachix";
 
 		win2xcur = {
 			url = "github:jdcodes28/win2xcur";
 			flake = false;
 		};
-
-		zen-browser = {
-			url = "github:youwen5/zen-browser-flake";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
 	};
 
 	outputs = {
+		fast-nix-gc,
 		home-manager,
 		llm-agents,
 		nixpkgs,
@@ -56,6 +56,7 @@
 
 			modules = [
 				./configs
+				fast-nix-gc.nixosModules.default
 
 				{
 					networking.hostName = name;
@@ -71,6 +72,7 @@
 							"https://noctalia.cachix.org"
 							"https://cache.lantian.pub/lantian"
 							"https://cache.xinux.uz"
+							"https://helix.cachix.org"
 						];
 
 						extra-trusted-public-keys = [
@@ -78,6 +80,7 @@
 							"noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
 							"lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
 							"cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
+							"helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
 						];
 					};
 				}

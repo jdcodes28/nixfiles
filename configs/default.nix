@@ -7,7 +7,46 @@
 	user,
 	...
 }: {
+	environment.shells = [ pkgs.nushell ];
+
+	hardware = {
+		graphics.enable = true;
+
+		sane = {
+			enable = true;
+			extraBackends = [ pkgs.epkowa ];
+		};
+	};
+
+	i18n.defaultLocale                 = "en_US.UTF-8";
+	networking.networkmanager.enable   = true;
+	nixpkgs.config.allowUnfree         = true;
+	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+	programs.nh = {
+		enable = true;
+
+		clean = {
+			enable = true;
+			extraArgs = "--keep-since 3d --keep 5 --no-gc";
+		};
+	};
+
 	services = {
+		fast-nix-gc = {
+			enable          = true;
+			automatic       = true;
+			dates           = "Sun 19:00";
+			deleteOlderThan = "5d";
+			keepRecent      = "3d";
+		};
+
+		fast-nix-optimise = {
+			enable    = true;
+			automatic = true;
+			dates     = "Sun 20:00";
+		};
+
 		fstrim.enable     = true;
 		gvfs.enable       = true;
 		pulseaudio.enable = false;
@@ -23,27 +62,11 @@
 			enable           = true;
 			openDefaultPorts = true;
 			user             = user;
+			dataDir          = "/home/${user}";
+			configDir        = "/home/${user}/.local/state/syncthing";
 		};
 	};
 
-	environment.shells = [ pkgs.nushell ];
-	environment.systemPackages = with pkgs; [
-		git
-	];
-
-	hardware = {
-		graphics.enable = true;
-
-		sane = {
-			enable = true;
-			extraBackends = [ pkgs.epkowa ];
-		};
-	};
-
-	i18n.defaultLocale                 = "en_US.UTF-8";
-	networking.networkmanager.enable   = true;
-	nixpkgs.config.allowUnfree         = true;
-	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 	users.users.${user} = {
 		description  = user;

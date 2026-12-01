@@ -137,6 +137,7 @@
         avatar_path = "/home/${user}/profile.png";
         external_ip_enabled = true;
         font_family = "Inter";
+        greeter_sync.auto_sync = true;
         launch_apps_as_systemd_services = true;
         niri_overview_type_to_launch_enabled = true;
         password_style = "random";
@@ -145,6 +146,8 @@
         settings_show_advanced = false;
         settings_window_translucent = true;
         telemetry_enabled = true;
+        umbriel_audio_provider_enabled = true;
+        umbriel_overview_type_to_launch_enabled = true;
 
         launcher = {
           compact = true;
@@ -178,6 +181,8 @@
         shadow = {
           direction = "center";
         };
+
+        window_switcher.mru = true;
       };
 
       theme = {
@@ -185,8 +190,25 @@
         wallpaper_scheme = "m3-fruit-salad";
 
         templates = {
-          enable_builtin_templates = false;
-          enable_community_templates = false;
+          builtin_ids = [
+            "btop"
+            "gtk3"
+            "gtk4"
+            "kitty"
+            "luciole"
+            "qt"
+          ];
+
+          community_ids = [
+            "bat"
+            "rofi"
+            "yazi"
+            "zed"
+            "zellij"
+          ];
+
+          enable_builtin_templates = true;
+          enable_community_templates = true;
         };
       };
 
@@ -231,6 +253,7 @@
   };
 
   imports = [
+    inputs.noctalia.homeModules.default
     ./${machineName}.nix
   ];
 }

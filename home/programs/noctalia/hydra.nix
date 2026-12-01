@@ -19,7 +19,7 @@
           box_height       = 196.0;
           box_width        = 720.0;
           cx               = 1280.0;
-          cy               = 1321.0;
+          cy               = 1280.0;
           output           = "DP-1";
           placement_height = 1440.0;
           placement_width  = 2560.0;
@@ -49,7 +49,7 @@
           box_height       = 196.0;
           box_width        = 720.0;
           cx               = 1920.0;
-          cy               = 1980.0;
+          cy               = 1920.0;
           output           = "DP-2";
           placement_height = 2160.0;
           placement_width  = 3840.0;
@@ -79,7 +79,7 @@
           box_height       = 196.0;
           box_width        = 720.0;
           cx               = 1280.0;
-          cy               = 1321.0;
+          cy               = 1280.0;
           output           = "HDMI-A-1";
           placement_height = 1440.0;
           placement_width  = 2560.0;

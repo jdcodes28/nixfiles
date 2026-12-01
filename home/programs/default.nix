@@ -10,13 +10,10 @@ let
   sym = path: config.lib.file.mkOutOfStoreSymlink path;
 
   configs = {
-    btop         = "btop";
-    ghostty      = "ghostty";
-    helix        = "helix";
+    keepassxc    = "keepassxc";
     niri         = "niri";
     okularpartrc = "okularpartrc";
     rofi         = "rofi";
-    zellij       = "zellij";
   };
 in
 {
@@ -26,6 +23,11 @@ in
     recursive = true;
   })
   configs;
+
+  home.activation.removeDeadHmLinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    run find "$HOME/.config" "$HOME/.local" -maxdepth 3 -xtype l \
+      -lname '/nix/store/*-home-manager-files/*' -print -delete
+  '';
 
   imports = [
     ./cli.nix

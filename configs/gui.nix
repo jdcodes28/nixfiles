@@ -4,12 +4,14 @@
   user,
   ...
 }: {
-  environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
-  environment.sessionVariables.SSH_AUTH_SOCK  = "$HOME/.bitwarden-ssh-agent.sock";
+  environment = {
+    etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
-  environment.systemPackages = with pkgs; [
-    sbctl
-  ];
+    sessionVariables = {
+      GTK_USE_PORTAL = "1";
+      SSH_AUTH_SOCK  = "$HOME/.bitwarden-ssh-agent.sock";
+    };
+  };
 
   fonts = {
     packages = with pkgs; [
@@ -48,17 +50,7 @@
 
     niri.enable  = true;
     steam.enable = true;
-
-    thunar = {
-      enable = true;
-
-      plugins = with pkgs; [
-        thunar-archive-plugin
-        thunar-media-tags-plugin
-        thunar-vcs-plugin
-        thunar-volman
-      ];
-    };
+    umbriel.enable = true;
   };
 
   security = {
@@ -67,15 +59,22 @@
   };
 
   services = {
-    displayManager.ly = {
+    displayManager.noctalia-greeter = {
       enable = true;
 
-      settings = {
-        animation        = "matrix";
-        bigclock         = "en";
-        bigclock_seconds = true;
-        clear_password   = true;
+      cursorTheme = {
+        package = pkgs.callPackage ../home/programs/cursors.nix {
+          win2xcur-src = inputs.win2xcur;
+
+          packages = with pkgs; [
+            bibata-cursors
+          ];
+        };
+
+        name = "Bibata-Modern-Ice";
       };
+
+      passwordlessSyncUsers = [ user ];
     };
 
     gnome = {
@@ -93,15 +92,17 @@
 
   xdg.portal = {
     enable = true;
+    config.niri."org.freedesktop.impl.portal.FileChooser" = "luciole";
+    config.umbriel."org.freedesktop.impl.portal.FileChooser" = "luciole";
 
     extraPortals = with pkgs; [
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-hyprland
     ];
   };
 
   imports = [
+    inputs.umbriel.nixosModules.default
     ./helium.nix
   ];
 }

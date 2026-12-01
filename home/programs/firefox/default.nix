@@ -7,6 +7,7 @@
   programs.firefox = {
     enable = true;
 
+    configPath = ".mozilla/firefox";
     languagePacks = [ "en-US" ];
 
     policies = {
@@ -171,6 +172,11 @@
             id   = "{b9db16a4-6edc-47ec-a1f4-b86292ed211d}";
             slug = "video-downloadhelper";
           }
+
+          {
+            id   = "extension@privacynotes.app";
+            slug = "privacynotes";
+          }
         ];
       in
         { "*".installation_mode = "blocked"; }
@@ -229,6 +235,24 @@
       privateDefault = "Kagi";
 
       engines = {
+        "Brave" = {
+          urls = [{
+            template = "https://search.brave.com/search";
+            params = [{ name = "q"; value = "{searchTerms}"; }];
+          }];
+          icon = "https://search.brave.com/favicon.ico";
+          definedAliases = [ "!b" ];
+        };
+
+        "Kagi" = {
+          urls = [{
+            template = "https://kagi.com/search";
+            params = [{ name = "q"; value = "{searchTerms}"; }];
+          }];
+          icon = "https://kagi.com/favicon.ico";
+          definedAliases = [ "!k" ];
+        };
+
         "Nixpkgs" = {
           urls = [{
             template = "https://search.nixos.org/packages";
@@ -324,7 +348,7 @@
       "network.http.speculative-parallel-limit" = 0;
       "network.predictor.enabled" = false;
       "network.proxy.socks_remote_dns" = true;
-      "network.trr.custom_uri" = "REPLACE/firefox-${machineName}";
+      "network.trr.custom_uri" = "https://dns.nextdns.io/";
       "network.trr.mode" = 3;
       "permissions.default.shortcuts" = 2;
       "privacy.query_stripping.strip_list" = "__hsfp __hssc __hstc __s _hsenc _openstat dclid fbclid gbraid gclid hsCtaTracking igshid mc_eid ml_subscriber ml_subscriber_hash msclkid oft_c oft_ck oft_d oft_id oft_ids oft_k oft_lk oft_sk oly_anon_id oly_enc_id rb_clickid s_cid twclid vero_conv vero_id wbraid wickedid yclid";
@@ -344,6 +368,7 @@
       "toolkit.telemetry.enabled" = false;
       "toolkit.telemetry.server" = "data:,";
       "webgl.disabled" = false;
+      "widget.use-xdg-desktop-portal.file-picker" = 1;
     };
   };
 }

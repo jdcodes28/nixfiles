@@ -6,10 +6,10 @@
 		portalPackage = null;
 
 		settings = {
-			"$fileManager" = "thunar";
+			"$fileManager" = "luciole";
 			"$mainMod" = "SUPER";
 			"$menu" = "rofi -show";
-			"$terminal" = "ghostty";
+			"$terminal" = "kitty";
 			"$screenshots" = "~/Pictures/Screenshots";
 			"$shell" = "noctalia msg";
 
@@ -138,10 +138,10 @@
 				"$mainMod CTRL, 8, movetoworkspacesilent, 8"
 				"$mainMod CTRL, 9, movetoworkspacesilent, 9"
 				"$mainMod CTRL, 0, movetoworkspacesilent, 0"
-				"$mainMod, Print, exec, hyprshot -m region -z -o $screenshots"
-				"$mainMod ALT, Print, exec, hyprshot -m window -z -o $screenshots"
-				"$mainMod CTRL, Print, exec, hyprshot -m region -z -o $screenshots"
-				"$mainMod, C, exec, hyprpicker -a"
+				"$mainMod, Print, exec, $shell screenshot-fullscreen all"
+				"$mainMod ALT, Print, exec, $shell screenshot-fullscreen pick"
+				"$mainMod CTRL, Print, exec, $shell screenshot-region --annotate"
+				"$mainMod, C, exec, $shell color-pick"
 				"$mainMod, M, exec, rofimoji --selector-args='-config ~/dots/configs/rofi/rofimoji.rasi' --hidden-descriptions -a copy type -s light"
 				"$mainMod, T, exec, ~/dots/scripts/themes.nu"
 			];
@@ -161,14 +161,13 @@
 			];
 
 			bindl = [
-				",XF86AudioNext,  exec, playerctl next"
-				",XF86AudioPause, exec, playerctl play-pause"
-				",XF86AudioPlay,  exec, playerctl play-pause"
-				",XF86AudioPrev,  exec, playerctl previous"
+				",XF86AudioNext,  exec, $shell media next"
+				",XF86AudioPause, exec, $shell media pause"
+				",XF86AudioPlay,  exec, $shell media play"
+				",XF86AudioPrev,  exec, $shell media previous"
 			];
 
 			exec-once = [
-				"nm-applet --indicator"
 				"nu ~/dots/scripts/cursor.nu"
 				"~/dots/scripts/wallpaper_linker.sh"
 				"noctalia"
@@ -189,7 +188,7 @@
 				"NIXOS_OZONE_WL,1"
 				"XCURSOR_SIZE, 24"
 				"HYPRCURSOR_SIZE, 24"
-				"HYPRCURSOR_THEME, 'volantes-light-cursors'"
+				"XCURSOR_THEME, Bibata-Modern-Ice"
 				"XDG_CURRENT_DESKTOP,Hyprland"
 				"XDG_SESSION_TYPE,wayland"
 				"XDG_SESSION_DESKTOP,Hyprland"
@@ -206,12 +205,6 @@
 			];
 
 			windowrule = [
-				{
-					name = "clipse";
-					match.class = "com.ghostty.clipse";
-					size = "800 600";
-					float = "on";
-				}
 				{
 					name = "mpv";
 					match.class = "mpv";
