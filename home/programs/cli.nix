@@ -17,11 +17,7 @@
 
   programs = {
     atuin.enable = true;
-
-    carapace = {
-      enable = true;
-      enableNushellIntegration = true;
-    };
+    carapace.enable = true;
 
     zellij = {
       enable = true;
