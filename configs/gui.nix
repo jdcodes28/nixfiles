@@ -18,6 +18,7 @@
       fantasque-sans-mono
       inter
       nerd-fonts.iosevka
+      nerd-fonts.jetbrains-mono
       noto-fonts
       stix-two
   	];
@@ -42,20 +43,9 @@
   };
 
   programs = {
-    hyprland = {
-      enable          = true;
-      withUWSM        = true;
-      xwayland.enable = true;
-    };
-
     niri.enable  = true;
     steam.enable = true;
     umbriel.enable = true;
-  };
-
-  security = {
-    rtkit.enable  = true;
-    polkit.enable = true;
   };
 
   services = {

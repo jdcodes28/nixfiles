@@ -241,7 +241,7 @@ in
 
         dim_unfocused = {
           enabled = true;
-          dim = 0.33;
+          dim = 0.5;
         };
       };
 
@@ -294,19 +294,18 @@ in
           window_effect = "scanlines";
         }
 
-        # Uncomment when Umbriel adds full screen matching functionality.
-        # {
-        #   match = {
-        #     is_fullscreen = true;
+        {
+          match = {
+            is_fullscreen = true;
 
-        #     title = [
-        #       "Twitch"
-        #       "YouTube"
-        #     ];
-        #   };
+            title = [
+              "Twitch"
+              "YouTube"
+            ];
+          };
 
-        #   window_effect = "scanlines";
-        # }
+          window_effect = "scanlines";
+        }
 
         ({
           match.app_id = [

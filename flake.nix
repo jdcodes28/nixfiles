@@ -4,6 +4,11 @@
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+		bootvine = {
+			url = "git+https://codeberg.org/wvhulle/bootvine";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		brave-previews = {
 			url = "github:jdcodes28/brave-browser-flake";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +36,7 @@
 	};
 
 	outputs = {
+		bootvine,
 		fast-nix-gc,
 		home-manager,
 		llm-agents,
@@ -56,6 +62,7 @@
 
 			modules = [
 				./configs
+				bootvine.nixosModules.default
 				fast-nix-gc.nixosModules.default
 
 				{

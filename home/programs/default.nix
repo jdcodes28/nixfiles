@@ -25,8 +25,12 @@ in
   configs;
 
   home.activation.removeDeadHmLinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
-    run find "$HOME/.config" "$HOME/.local" -maxdepth 3 -xtype l \
-      -lname '/nix/store/*-home-manager-files/*' -print -delete
+    for dir in "$HOME/.config" "$HOME/.local"; do
+      if [ -d "$dir" ]; then
+        run find "$dir" -maxdepth 3 -xtype l \
+          -lname '/nix/store/*-home-manager-files/*' -print -delete
+      fi
+    done
   '';
 
   imports = [

@@ -98,7 +98,6 @@
     inputs.luciole.homeModules.default
     ./firefox
     ./helix.nix
-    ./hyprland
     ./noctalia
     ./obs
     ./umbriel

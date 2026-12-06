@@ -33,6 +33,8 @@
 	};
 
 	services = {
+		bootvine.enable = true;
+
 		fast-nix-gc = {
 			enable          = true;
 			automatic       = true;
@@ -49,6 +51,12 @@
 
 		fstrim.enable     = true;
 		gvfs.enable       = true;
+
+		kmscon = {
+			enable = true;
+			config.font-name = "JetBrainsMono Nerd Font Mono";
+		};
+
 		pulseaudio.enable = false;
 
 		pipewire = {
@@ -67,6 +75,11 @@
 		};
 	};
 
+	security = {
+		rtkit.enable   = true;
+		sudo-rs.enable = true;
+		polkit.enable  = true;
+	};
 
 	users.users.${user} = {
 		description  = user;

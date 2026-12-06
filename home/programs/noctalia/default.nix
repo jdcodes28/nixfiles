@@ -60,6 +60,16 @@
       control_center.calendar.show_week_numbers = true;
       desktop_widgets.enabled = false;
 
+      dock = {
+        background_opacity = 0.75;
+        concave_edge_corners = false;
+        icon_shadow = true;
+        launcher_position = "end";
+        magnification_scale = 2.0;
+        radius = 22;
+        show_dots = true;
+      };
+
       idle = {
         behavior_order = [
           "lock"
@@ -85,7 +95,7 @@
           screen-off = {
             action = "screen_off";
             enabled = false;
-            timeout = 660;
+            timeout = 600;
           };
         };
       };
@@ -95,7 +105,7 @@
       lockscreen = {
         blur_intensity = 0.33;
         tint_color     = "#222222";
-        tint_intensity = 0.33;
+        tint_intensity = 0.5;
       };
 
       lockscreen_widgets = {
@@ -147,7 +157,7 @@
         settings_window_translucent = true;
         telemetry_enabled = true;
         umbriel_audio_provider_enabled = true;
-        umbriel_overview_type_to_launch_enabled = true;
+        umbriel_overview_close_on_launch_enabled = true;
 
         launcher = {
           compact = true;
@@ -200,7 +210,10 @@
           ];
 
           community_ids = [
+            "antigravity"
             "bat"
+            "claude-code"
+            "opencode"
             "rofi"
             "yazi"
             "zed"
@@ -220,6 +233,7 @@
         automation = {
           enabled = true;
           interval_seconds = 900;
+          pause_on_fullscreen = true;
           random_without_replacement = true;
         };
       };
