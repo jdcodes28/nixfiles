@@ -43,9 +43,10 @@
   };
 
   programs = {
-    niri.enable  = true;
-    steam.enable = true;
-    umbriel.enable = true;
+    kdeconnect.enable = true;
+    niri.enable       = true;
+    steam.enable      = true;
+    umbriel.enable    = true;
   };
 
   services = {

@@ -23,12 +23,19 @@
 	nixpkgs.config.allowUnfree         = true;
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-	programs.nh = {
-		enable = true;
-
-		clean = {
+	programs = {
+		nh = {
 			enable = true;
-			extraArgs = "--keep-since 3d --keep 5 --no-gc";
+
+			clean = {
+				enable = true;
+				extraArgs = "--keep-since 3d --keep 5 --no-gc";
+			};
+		};
+
+		ssh = {
+			startAgent = true;
+			agentPKCS11Whitelist = "${config.security.tpm2.pkcs11.package}/lib/*,/run/current-system/sw/lib/*";
 		};
 	};
 
@@ -76,14 +83,27 @@
 	};
 
 	security = {
+		polkit.enable  = true;
 		rtkit.enable   = true;
 		sudo-rs.enable = true;
-		polkit.enable  = true;
+
+		tpm2 = {
+			enable = true;
+			pkcs11.enable = true;
+			tctiEnvironment.enable = true;
+		};
 	};
 
 	users.users.${user} = {
 		description  = user;
-		extraGroups  = [ "networkmanager" "scanner" "wheel" ];
+
+		extraGroups  = [
+			"networkmanager"
+			"scanner"
+			"tss"
+			"wheel"
+		];
+
 		isNormalUser = true;
 		packages     = with pkgs; [];
 		shell        = pkgs.nushell;
