@@ -15,8 +15,8 @@ let
 
   workspaceBinds = builtins.listToAttrs (builtins.concatMap
     (n: let i = toString n; in [
-      { name = "Mod+${i}";      value = "workspace-switch ${i}"; }
-      { name = "Mod+Ctrl+${i}"; value = "column-move-to-workspace ${i}"; }
+      { name = "Mod+${i}";      value = "workspace-switch --index ${i}"; }
+      { name = "Mod+Ctrl+${i}"; value = "column-move-to-workspace --index ${i}"; }
     ])
     [ 1 2 3 4 5 6 7 8 9 ]);
 
@@ -148,9 +148,9 @@ in
         opaque_fullscreen  = true;
 
         tab_bar = {
-          style    = "indicator";
-          position = "top";
-          height   = 4;
+          title_format = "";
+          position     = "top";
+          height       = 4;
         };
 
         title_bar = {
@@ -210,6 +210,13 @@ in
             shader = shader "cursors/shader.glsl";
           };
 
+          scratchpad_animation = {
+            kind = "border";
+            shader = shader "borders/scratchpad.glsl";
+            animated = true;
+            speed = 1.00;
+          };
+
           window_animation = {
             kind = "animation";
             shader = shader "windows/shader.glsl";
@@ -251,6 +258,14 @@ in
         delay_ms = 500;
       };
 
+      scratchpad = [
+        {
+          name = "random";
+          layout.mode = "scrolling";
+          proportional_size = true;
+        }
+      ];
+
       window_rule = [
         {
           blur           = true;
@@ -262,6 +277,11 @@ in
         {
           match.app_id = "noctalia";
           opacity = 1.0;
+        }
+
+        {
+          match.is_scratchpad = true;
+          border_effect = "scratchpad_animation";
         }
 
         {
@@ -282,6 +302,7 @@ in
 
         {
           match.app_id = [
+            "herdr_app"
             "kitty"
             "mpv"
             "okular"
@@ -292,6 +313,11 @@ in
           ];
 
           window_effect = "scanlines";
+        }
+
+        {
+          match.app_id = "zathura";
+          blur_client_requests = false;
         }
 
         {
@@ -310,6 +336,7 @@ in
         ({
           match.app_id = [
             "brave-.*-Default"
+            "chrome-.*-Default"
             "org\\.gnome\\.Calculator"
             "org\\.gnome\\.clocks"
             "org\\.gnome\\.FileRoller"
@@ -319,10 +346,13 @@ in
 
         ({
           match.app_id = [
-            "brave"
-            "helium"
+            "^brave"
+            "^chrome"
+            "^helium"
           ];
+
           match.title = "^Bitwarden";
+          block_capture = true;
         } // floatingNoMax)
 
         ({
@@ -470,9 +500,10 @@ in
         "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
         "Mod+Shift+Equal" = "window-modify-secondary-extent +0.1";
 
-        "Mod+F"            = once "window-toggle-maximize";
-        "Mod+Shift+F"      = once "window-toggle-fullscreen";
-        "Ctrl+Alt+Shift+F" = once "window-toggle-maximize-to-edges";
+        "Mod+F"                = once "window-toggle-maximize";
+        "Mod+Shift+F"          = once "window-toggle-fullscreen";
+        "Ctrl+Alt+Shift+F"     = once "window-toggle-maximize-to-edges";
+        "Mod+Ctrl+Alt+Shift+F" = once "window-toggle-windowed-fullscreen";
 
         "Mod+C"       = "column-center";
         "Mod+Shift+C" = once "window-center";
@@ -491,9 +522,9 @@ in
         "Ctrl+Alt+Delete" = once "session-quit";
         "Mod+Shift+P"     = once "dpms-off";
 
-        "Mod+S"       = once "scratchpad-toggle";
-        "Mod+Shift+S" = once "window-toggle-scratchpad";
-        "Mod+Tab"     = once "scratchpad-focus-next";
+        "Mod+S"       = once "scratchpad-toggle random";
+        "Mod+Shift+S" = once "window-toggle-scratchpad random";
+        "Mod+Tab"     = once "scratchpad-focus-next random";
       }
 
       // directional "Mod+" {
@@ -527,5 +558,4 @@ in
     };
   };
 }
-
 

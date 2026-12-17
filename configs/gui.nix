@@ -17,9 +17,9 @@
     packages = with pkgs; [
       fantasque-sans-mono
       inter
-      nerd-fonts.iosevka
-      nerd-fonts.jetbrains-mono
       noto-fonts
+      openmono
+      openmono-nerd
       stix-two
   	];
 
@@ -28,6 +28,12 @@
     fontconfig = {
       enable    = true;
       antialias = true;
+
+      defaultFonts = {
+        monospace = [ "OpenMono" ];
+        serif     = [ "STIX Two Text" ];
+        sansSerif = [ "Inter" ];
+      };
 
       hinting = {
         enable   = true;
@@ -44,7 +50,6 @@
 
   programs = {
     kdeconnect.enable = true;
-    niri.enable       = true;
     steam.enable      = true;
     umbriel.enable    = true;
   };
@@ -94,6 +99,7 @@
 
   imports = [
     inputs.umbriel.nixosModules.default
+    ./brave.nix
     ./helium.nix
   ];
 }

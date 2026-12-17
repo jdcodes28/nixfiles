@@ -320,7 +320,7 @@
       "font.default.x-western" = "sans-serif";
       "font.name.monospace.ja" = "Noto Sans Mono CJK JP";
       "font.name.monospace.ko" = "Noto Sans Mono CJK KR";
-      "font.name.monospace.x-western" = "Iosevka Nerd Font";
+      "font.name.monospace.x-western" = "OpenMono";
       "font.name.monospace.zh-CN" = "Noto Sans Mono CJK SC";
       "font.name.monospace.zh-HK" = "Noto Sans Mono CJK TC";
       "font.name.monospace.zh-TW" = "Noto Sans Mono CJK TC";

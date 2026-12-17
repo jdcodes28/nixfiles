@@ -14,6 +14,7 @@ let
     niri         = "niri";
     okularpartrc = "okularpartrc";
     rofi         = "rofi";
+    swayimg      = "swayimg";
   };
 in
 {

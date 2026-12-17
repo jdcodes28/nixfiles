@@ -68,6 +68,11 @@ in
         id  = "bloonbldcmkoebhiihhmocolilhaemmd";
         pin = true;
       };
+
+      time-tracker = {
+        id  = "dkdhhcbjijekmneelocdllcldcpmekmm";
+        pin = true;
+      };
     };
 
     preferences = {
@@ -92,6 +97,11 @@ in
           rounded_frame = false;
           zen_mode = false;
         };
+      };
+
+      webkit.webprefs.fonts = {
+        serif.Zyyy = "STIX Two Text";
+        math.Zyyy = "STIX Two Math";
       };
     };
 

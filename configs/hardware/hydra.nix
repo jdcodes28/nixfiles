@@ -8,32 +8,37 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-7a39d4c0-cd64-462d-90b3-d1a683467e57";
-      fsType = "ext4";
+    { device = "/dev/mapper/luks-531371b7-b7c3-42f3-8f49-6a9e80594f3c";
+      fsType = "btrfs";
     };
 
-  boot.initrd.luks.devices."luks-7a39d4c0-cd64-462d-90b3-d1a683467e57".device = "/dev/disk/by-uuid/7a39d4c0-cd64-462d-90b3-d1a683467e57";
-  boot.initrd.luks.devices."luks-bf0876fc-2e6a-4e1e-8b48-1ecb5eda75a5".device = "/dev/disk/by-uuid/bf0876fc-2e6a-4e1e-8b48-1ecb5eda75a5";
+  boot.initrd.luks.devices."luks-531371b7-b7c3-42f3-8f49-6a9e80594f3c".device = "/dev/disk/by-uuid/531371b7-b7c3-42f3-8f49-6a9e80594f3c";
 
-  services.udev.extraRules = ''
-    ENV{ID_FS_UUID}=="3b43d09f-5fda-4c7f-8018-08e8ce590678", ENV{UDISKS_SYSTEM}="0"
-  '';
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-531371b7-b7c3-42f3-8f49-6a9e80594f3c";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-531371b7-b7c3-42f3-8f49-6a9e80594f3c";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/F1F6-7AC1";
+    { device = "/dev/disk/by-uuid/AF92-E3A3";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices =
-    [ { device = "/dev/mapper/luks-bf0876fc-2e6a-4e1e-8b48-1ecb5eda75a5"; }
-    ];
+  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

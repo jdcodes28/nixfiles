@@ -32,11 +32,6 @@
 				extraArgs = "--keep-since 3d --keep 5 --no-gc";
 			};
 		};
-
-		ssh = {
-			startAgent = true;
-			agentPKCS11Whitelist = "${config.security.tpm2.pkcs11.package}/lib/*,/run/current-system/sw/lib/*";
-		};
 	};
 
 	services = {
@@ -61,7 +56,7 @@
 
 		kmscon = {
 			enable = true;
-			config.font-name = "JetBrainsMono Nerd Font Mono";
+			config.font-name = "OpenMono Nerd";
 		};
 
 		pulseaudio.enable = false;
@@ -86,12 +81,6 @@
 		polkit.enable  = true;
 		rtkit.enable   = true;
 		sudo-rs.enable = true;
-
-		tpm2 = {
-			enable = true;
-			pkcs11.enable = true;
-			tctiEnvironment.enable = true;
-		};
 	};
 
 	users.users.${user} = {

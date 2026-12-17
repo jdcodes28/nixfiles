@@ -13,6 +13,7 @@
         bibata-cursors
       ];
     })
+    adw-gtk3
     anki
     bitwarden-desktop
     bleachbit
@@ -26,32 +27,10 @@
           --add-flags "--dev-bind / / --tmpfs /etc/chromium/policies ${pkgs.chromium}/bin/chromium"
       '';
     })
-    collision
     czkawka
-    file-roller
-    gnome-calculator
-    gnome-characters
-    gnome-clocks
     gruvbox-plus-icons
-    ((inputs.brave-previews.packages.${pkgs.stdenv.hostPlatform.system}.brave-origin-nightly.override {
-      commandLineArgs = [
-        " --enable-features=VaapiOnNvidiaGPUs"
-      ];
-    }).overrideAttrs (old: {
-      preFixup = (old.preFixup or "") + pkgs.lib.optionalString (
-        builtins.elem "nvidia" osConfig.services.xserver.videoDrivers
-      ) ''
-        # Browser-only workaround for nvidia-vaapi-driver's modifier crash:
-        # https://github.com/elFarto/nvidia-vaapi-driver/issues/474
-        gappsWrapperArgs+=(--set NVD_SINGLE_BUFFER 1)
-      '';
-    }))
-    kdePackages.breeze
-    kdePackages.breeze-gtk
     kdePackages.okular
     keepassxc
-    krita
-    loupe
     meld
     (mpv.override {
       scripts = with mpvScripts; [
@@ -62,15 +41,17 @@
       ];
     })
     onlyoffice-desktopeditors
+    qalculate-gtk
     qbittorrent
     rofimoji
     rofi
+    signal-desktop
     simple-scan
+    swayimg
     telegram-desktop
     vesktop
     xwayland-satellite
     zathura
-    zed-editor
   ];
 
   programs = {
@@ -80,15 +61,53 @@
       settings = {
         browser = {
           always_show_status_bar     = true;
+          background_opacity         = 0.9;
           chooser_show_hidden        = true;
           chooser_show_preview       = true;
+          date_format                = "relative";
           directories_first          = true;
           expandable_folders         = true;
+          group_by                   = "type";
           hidden_last                = false;
           show_hidden                = true;
           single_click_location_edit = true;
           sort_by                    = "name";
           sort_descending            = false;
+        };
+      };
+    };
+
+    zed-editor = {
+      enable = true;
+
+      userSettings = {
+        buffer_font_family = "MonoLisa Variable";
+        buffer_font_size   = 15.0;
+        buffer_line_height = "comfortable";
+        cursor_shape       = "block";
+        format_on_save     = "off";
+        hard_tabs          = true;
+        helix_mode         = true;
+        show_whitespaces   = "all";
+        ui_font_size       = 16;
+
+        cursor_animation = {
+          enabled = true;
+        };
+
+        git = {
+          date_format = "locale";
+        };
+
+        theme = {
+          mode  = "system";
+          light = "Noctalia Light";
+          dark  = "Noctalia Dark";
+        };
+
+        vim = {
+          toggle_relative_line_numbers = true;
+          use_smartcase_find           = true;
         };
       };
     };

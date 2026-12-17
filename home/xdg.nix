@@ -1,8 +1,7 @@
 let
-  archiveManager = "org.gnome.FileRoller.desktop";
   browser        = "helium.desktop";
   documentReader = "org.pwmt.zathura.desktop";
-  imageViewer    = "org.gnome.Loupe.desktop";
+  imageViewer    = "swayimg.desktop";
   videoPlayer    = "mpv.desktop";
 in
 {
@@ -33,29 +32,6 @@ in
         "image/*"                           = imageViewer;
 
         "application/pdf"                   = documentReader;
-
-        "application/x-7z-compressed"       = archiveManager;
-        "application/x-7z-compressed-tar"   = archiveManager;
-        "application/x-bzip"                = archiveManager;
-        "application/x-bzip-compressed-tar" = archiveManager;
-        "application/x-compress"            = archiveManager;
-        "application/x-compressed-tar"      = archiveManager;
-        "application/x-cpio"                = archiveManager;
-        "application/x-gzip"                = archiveManager;
-        "application/x-lha"                 = archiveManager;
-        "application/x-lzip"                = archiveManager;
-        "application/x-lzip-compressed-tar" = archiveManager;
-        "application/x-lzma"                = archiveManager;
-        "application/x-lzma-compressed-tar" = archiveManager;
-        "application/x-tar"                 = archiveManager;
-        "application/x-tarz"                = archiveManager;
-        "application/x-xar"                 = archiveManager;
-        "application/x-xz"                  = archiveManager;
-        "application/x-xz-compressed-tar"   = archiveManager;
-        "application/zip"                   = archiveManager;
-        "application/gzip"                  = archiveManager;
-        "application/bzip2"                 = archiveManager;
-        "application/vnd.rar"               = archiveManager;
 
         "image/jpeg"                        = imageViewer;
         "image/png"                         = imageViewer;

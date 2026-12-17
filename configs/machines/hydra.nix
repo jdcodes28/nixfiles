@@ -5,9 +5,10 @@
 }: {
   boot = {
     initrd.luks.devices = {
-      "luks-7a39d4c0-cd64-462d-90b3-d1a683467e57".bypassWorkqueues = true;
-      "luks-bf0876fc-2e6a-4e1e-8b48-1ecb5eda75a5".bypassWorkqueues = true;
+      "luks-531371b7-b7c3-42f3-8f49-6a9e80594f3c".bypassWorkqueues = true;
     };
+
+    kernelParams = [ "systemd.tpm2_wait=false" ];
 
     kernel.sysctl = {
       "vm.dirty_bytes"            = 268435456;

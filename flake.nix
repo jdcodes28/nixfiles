@@ -9,11 +9,6 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		brave-previews = {
-			url = "github:jdcodes28/brave-browser-flake";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
 		fast-nix-gc.url = "github:Mic92/fast-nix-gc";
 		helium.url      = "github:greyxp1/helium-flake";
 		helix.url       = "github:helix-editor/helix";

@@ -11,6 +11,7 @@
     antigravity-cli
     claude-code
     codex
+    herdr-app
     hermes-agent
     omp
     opencode2
