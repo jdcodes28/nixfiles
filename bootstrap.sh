@@ -11,47 +11,13 @@
 set -euo pipefail
 
 flake_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/nix-caches.sh
+source "$flake_dir/lib/nix-caches.sh"
+
 host="${1:-}"
 action="${2:-switch}"
 
-# Flakes aren't enabled on a fresh install either.
-export NIX_CONFIG="experimental-features = nix-command flakes"
+validate_host "$flake_dir" "$host" "$0 <host> [switch|boot|test]"
+get_caches "$flake_dir" "$host"
 
-hosts="$(nix eval --raw "$flake_dir#nixosConfigurations" \
-  --apply 'c: builtins.concatStringsSep " " (builtins.attrNames c)')"
-
-if [[ -z "$host" || " $hosts " != *" $host "* ]]; then
-  echo "usage: $0 <host> [switch|boot|test]" >&2
-  echo "hosts: $hosts" >&2
-  exit 1
-fi
-
-setting() {
-  nix eval --raw "$flake_dir#nixosConfigurations.$host.config.nix.settings.$1" \
-    --apply 'builtins.concatStringsSep " "'
-}
-
-substituters="$(setting extra-substituters)"
-keys="$(setting extra-trusted-public-keys)"
-
-if [[ -z "$substituters" || -z "$keys" ]]; then
-  echo "error: no extra-substituters or extra-trusted-public-keys found for $host" >&2
-  exit 1
-fi
-
-nix_config="experimental-features = nix-command flakes
-extra-substituters = $substituters
-extra-trusted-public-keys = $keys"
-
-echo "Caches:"
-tr ' ' '\n' <<< "$substituters" | sed 's/^/  /'
-echo
-
-cmd=(sudo env "NIX_CONFIG=$nix_config" nixos-rebuild "$action" --flake "$flake_dir#$host")
-
-if [[ -n "${DRY_RUN:-}" ]]; then
-  printf '%q ' "${cmd[@]}"
-  echo
-else
-  "${cmd[@]}"
-fi
+run_with_caches nixos-rebuild "$action" --flake "$flake_dir#$host"

@@ -18,11 +18,14 @@ in
         { name = "DP-2";     width = 3840; height = 2160; refresh = 160; hdr = true; primary = true; }
         { name = "DP-1";     width = 2560; height = 1440; refresh = 240; }
       ];
+
+      disk = {
+        device               = "/dev/disk/by-id/nvme-Samsung_SSD_960_PRO_2TB_S3EXNX0JC03065H";
+        luksBypassWorkqueues = true;
+      };
     };
 
     boot = {
-      initrd.luks.devices."luks-531371b7-b7c3-42f3-8f49-6a9e80594f3c".bypassWorkqueues = true;
-
       kernelParams = [ "systemd.tpm2_wait=false" ];
 
       kernel.sysctl = {

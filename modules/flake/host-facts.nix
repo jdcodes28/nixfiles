@@ -13,6 +13,36 @@ let
       primary = mkOption { type = types.bool;  default = false; description = "Focus at startup."; };
     };
   };
+
+  disk = types.submodule {
+    options = {
+      device = mkOption {
+        type        = types.nullOr types.str;
+        default     = null;
+        example     = "/dev/disk/by-id/nvme-Samsung_SSD_990_PRO_...";
+        description = "Target disk for disko. Null leaves partitioning to hardware.nix or a custom per-host disko module.";
+      };
+
+      espSize = mkOption {
+        type        = types.str;
+        default     = "2G";
+        description = "Size of the EFI System Partition (/boot).";
+      };
+
+      swapSize = mkOption {
+        type        = types.nullOr types.str;
+        default     = null;
+        example     = "16G";
+        description = "Optional Btrfs swapfile size inside the encrypted root.";
+      };
+
+      luksBypassWorkqueues = mkOption {
+        type        = types.bool;
+        default     = false;
+        description = "Bypass dm-crypt workqueues (useful on fast NVMe drives).";
+      };
+    };
+  };
 in
 {
   flake.modules.nixos.base.options.host = {
@@ -29,6 +59,11 @@ in
       type        = types.listOf monitor;
       default     = [ ];
       description = "Physical monitors from left to right.";
+    };
+
+    disk = mkOption {
+      type    = disk;
+      default = { };
     };
   };
 }
