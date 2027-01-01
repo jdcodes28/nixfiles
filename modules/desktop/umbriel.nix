@@ -523,6 +523,7 @@
           "Print"      = once "spawn noctalia msg screenshot-fullscreen all";
           "Ctrl+Print" = once "spawn noctalia msg screenshot-region --annotate";
           "Alt+Print"  = once "spawn noctalia msg screenshot-fullscreen pick";
+          "Mod+Print"  = once "spawn umbriel msg screenshot-window";
           "Mod+P"      = once "spawn noctalia msg color-pick";
 
           "Mod+Escape"      = { action = "shortcuts-inhibit-toggle"; allow_when_inhibited = true; repeat = false; };
